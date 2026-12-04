@@ -232,6 +232,10 @@ def forbidden(e): return render_template('error.html', code=403, message='Admin 
 @app.errorhandler(404)
 def not_found(e): return render_template('error.html', code=404, message='The requested page was not found.'),404
 
+
+
+init_db()
+
 if __name__ == '__main__':
-    init_db()
-    app.run(host='127.0.0.1', port=5000, debug=False)
+    app.run(host='0.0.0.0', port=5000, debug=False)
+
